@@ -397,31 +397,31 @@
       <div class="card card-clickable" onclick="openClasesModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClasesModal()}">
         <div class="icon">✎</div>
         <h3>Clases de Hacking Ético</h3>
-        <p>Clases particulares online de iniciación al Hacking. Aprende los conceptos necesarios y domina la metodología del Pentesting para iniciarte en este apasionante mundo, de la mano de un profesional del sector.</p>
-        <div class="foot"><span class="price" style="margin-left:0">desde 20 €</span><span class="cta-hint">solicitar info →</span></div>
+        <p>Clases particulares online de iniciación al Hacking. Aprende los conceptos necesarios y domina la metodología del Pentesting para iniciarte en este apasionante mundo, de la mano de un profesional del sector en activo.</p>
+        <div class="foot"><span class="price" style="margin-left:0">desde 18 €/h</span><span class="cta-hint">solicitar info →</span></div>
+      </div>
+      <div class="card card-clickable" onclick="openClasesModal('Análisis de tu programa de VM')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClasesModal('Análisis de tu programa de VM')}">
+        <div class="icon">◎</div>
+        <h3>Análisis de tu programa de VM</h3>
+        <p>Evalúo tu gestión de vulnerabilidades en Qualys: cobertura, priorización por riesgo real, reporting y quick wins. Te propongo qué mejorar y automatizar para ganar eficacia, con un plan de mejora accionable a medio plazo.</p>
+        <div class="foot"><span class="price" style="margin-left:0">desde 60 €/h</span><span class="cta-hint">solicitar info →</span></div>
       </div>
       <div class="card card-clickable" onclick="openClasesModal('Heartbeat Controller')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClasesModal('Heartbeat Controller')}">
         <div class="icon">♥</div>
         <h3>Heartbeat Controller</h3>
         <p>Reporte diario de los assets con un agente de Qualys instalado. Notifica qué máquinas llevan más de una semana o un mes sin reportar, revisa agentes duplicados e informa qué nuevos agentes se han instalado.</p>
-        <div class="foot"><span class="price" style="margin-left:0">desde 200 €</span><span class="cta-hint">solicitar info →</span></div>
+        <div class="foot"><span class="price" style="margin-left:0">desde 180 €</span><span class="cta-hint">solicitar info →</span></div>
       </div>
       <div class="card card-clickable" onclick="openClasesModal('Early Warning Bulleter')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClasesModal('Early Warning Bulleter')}">
         <div class="icon">⚠</div>
         <h3>Early Warning Bulleter</h3>
         <p>Cruza fuentes públicas de amenazas recientes con el inventario de Qualys para generar boletines de alerta temprana personalizados por cliente, con el listado de assets afectados y el detalle actualizado de mitigación.</p>
-        <div class="foot"><span class="price" style="margin-left:0">desde 450 €</span><span class="cta-hint">solicitar info →</span></div>
+        <div class="foot"><span class="price" style="margin-left:0">desde 420 €</span><span class="cta-hint">solicitar info →</span></div>
       </div>
       <div class="card">
         <div class="icon">⚙</div>
         <h3>Automatización de reporting</h3>
         <p>Scripts a medida que extraen datos de tu escáner de vulnerabilidades y generan informes, Excel o presentaciones de forma periódica.</p>
-        <div class="foot"><span class="status dev">próximamente</span></div>
-      </div>
-      <div class="card">
-        <div class="icon">◎</div>
-        <h3>Revisión de tu programa de VM</h3>
-        <p>Análisis de cómo gestionas vulnerabilidades hoy: cobertura de escaneo, priorización, métricas y quick wins.</p>
         <div class="foot"><span class="status dev">próximamente</span></div>
       </div>
       <div class="card">
@@ -477,6 +477,15 @@
           <label>Teléfono <span class="opt">(opcional)</span></label>
           <input type="tel" name="telefono" placeholder="+34 600 000 000" autocomplete="tel">
         </div>
+        <div class="fld" id="f-modulos" style="display:none">
+          <label>Módulos de Qualys en uso <span class="req">*</span></label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="modulos" value="VMDR"><span class="dot"></span>VMDR</label>
+            <label class="chip"><input type="checkbox" name="modulos" value="WAS"><span class="dot"></span>WAS</label>
+            <label class="chip"><input type="checkbox" name="modulos" value="PC"><span class="dot"></span>PC</label>
+          </div>
+          <span class="err">Marca al menos un módulo.</span>
+        </div>
         <div class="fld" id="f-activos" style="display:none">
           <label>Nº de assets aprox. <span class="req">*</span></label>
           <input type="text" name="activos" placeholder="p. ej. 500" autocomplete="off">
@@ -503,6 +512,16 @@
   </div>
 </div>
 
+<style>
+  #f-modulos .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  #f-modulos .chip{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:8px 12px;border:1px solid #1e2a38;border-radius:8px;background:#0e141c;font-size:.9rem;color:#c7d0da;user-select:none;transition:border-color .15s,background .15s,color .15s}
+  #f-modulos .chip:hover{border-color:#39ff88}
+  #f-modulos .chip input{position:absolute;opacity:0;width:0;height:0}
+  #f-modulos .chip .dot{width:14px;height:14px;border-radius:50%;border:2px solid #3a4656;flex:0 0 auto;transition:border-color .15s,background .15s,box-shadow .15s}
+  #f-modulos .chip input:checked ~ .dot{border-color:#39ff88;background:#39ff88;box-shadow:0 0 8px rgba(57,255,136,.55)}
+  #f-modulos .chip:has(input:checked){border-color:#39ff88;background:rgba(57,255,136,.08);color:#fff}
+  #f-modulos .chip input:focus-visible ~ .dot{outline:2px solid #00c2ff;outline-offset:2px}
+</style>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   const phrases = ["Cyber Security Engineer", "Detectar, priorizar y mitigar", "Qualys & Tenable automation", "Del scan al export en segundos", "OSCP, CPTS y CRTP en proceso"];
@@ -530,6 +549,7 @@
     if(infoServicio === 'Clases de Hacking Ético'){ sub.innerHTML = CLASES_SUB; }
     else { sub.innerHTML = 'Cuéntame qué necesitas sobre <strong style="color:#fff">'+infoServicio+'</strong> y me pongo en contacto contigo lo antes posible.'; }
     document.getElementById('f-activos').style.display = (infoServicio === 'Clases de Hacking Ético') ? 'none' : '';
+    document.getElementById('f-modulos').style.display = (infoServicio === 'Análisis de tu programa de VM') ? '' : 'none';
     const msgLabel = document.querySelector('#f-msg label'), msgTA = document.querySelector('#f-msg textarea');
     if(infoServicio === 'Clases de Hacking Ético'){
       msgLabel.innerHTML = '¿Qué te gustaría aprender? <span class="req">*</span>';
@@ -553,7 +573,10 @@
     document.getElementById('f-email').classList.toggle('invalid', !okEmail);
     document.getElementById('f-msg').classList.toggle('invalid', msg.length===0);
     document.getElementById('f-activos').classList.toggle('invalid', needActivos && activos.length===0);
-    if(!okEmail || msg.length===0 || (needActivos && activos.length===0)) return;
+    const needModulos = infoServicio === 'Análisis de tu programa de VM';
+    const mods = Array.from(this.querySelectorAll('input[name="modulos"]:checked')).map(c=>c.value);
+    document.getElementById('f-modulos').classList.toggle('invalid', needModulos && mods.length===0);
+    if(!okEmail || msg.length===0 || (needActivos && activos.length===0) || (needModulos && mods.length===0)) return;
     const btn=document.getElementById('clasesSend'), errEl=document.getElementById('clasesErr');
     errEl.classList.remove('show');
     if(this.botcheck.checked) return; // honeypot anti-spam
@@ -568,6 +591,7 @@
       mensaje: msg
     };
     if(needActivos){ payload.n_activos = activos; }
+    if(needModulos){ payload.modulos = mods.join(', '); }
     fetch('https://api.web3forms.com/submit',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},

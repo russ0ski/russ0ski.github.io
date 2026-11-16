@@ -373,7 +373,7 @@
         <div class="icon">⚒</div>
         <h3>Pentesting Toolkit</h3>
         <p>Pequeño set de herramientas para ayudar con el proceso de Explotación de una máquina víctima. Recuerda utilizarlo sólo en entornos autorizados.</p>
-        <div class="foot"><span class="status">disponible</span><span class="tag">Hacking</span><span class="tag">Bash</span></div>
+        <div class="foot"><span class="status">disponible</span><span class="tag">Python</span><span class="tag">Bash</span></div>
         <div class="foot card-links"><a href="toolkit.html">saber más →</a><a href="https://drive.google.com/uc?export=download&amp;id=13vWvtYEYz-VR-GbqBQzNqsJAUkw1zcmf" target="_blank" rel="noopener">descargar en Google Drive ↗</a></div>
       </div>
       <div class="card">
@@ -382,6 +382,13 @@
         <p>Todas mis notas creadas de cada módulo de la OSCP, con el resumen del contenido y los comandos más importantes. De mí para la comunidad.</p>
         <div class="foot"><span class="status">disponible</span><span class="tag">OSCP</span><span class="tag">notas</span></div>
         <div class="foot card-links"><a href="https://russ0ski.github.io/oscp-notes/" target="_blank" rel="noopener">ver notas ↗</a></div>
+      </div>
+      <div class="card">
+        <div class="icon">▶</div>
+        <h3>Machines Resolution</h3>
+        <p>Todas las máquinas de HTB, THM y Dockerlabs que he resuelto hasta ahora, explicadas en vídeos de mi canal de YouTube dedicado a Hacking.</p>
+        <div class="foot"><span class="status dev">próximamente</span><span class="tag">Hacking</span><span class="tag">YouTube</span></div>
+        <div class="foot card-links"><a href="https://www.youtube.com/@russo.tricks" target="_blank" rel="noopener">ver vídeos ↗</a></div>
       </div>
     </div>
     <p style="margin-top:24px;font-family:var(--mono);font-size:.85rem;color:var(--muted)">→ más código en <a href="https://github.com/russ0ski" target="_blank" rel="noopener">github.com/russ0ski</a></p>
@@ -548,7 +555,7 @@
     const sub = document.getElementById('clasesSub');
     if(infoServicio === 'Clases de Hacking Ético'){ sub.innerHTML = CLASES_SUB; }
     else { sub.innerHTML = 'Cuéntame qué necesitas sobre <strong style="color:#fff">'+infoServicio+'</strong> y me pongo en contacto contigo lo antes posible.'; }
-    document.getElementById('f-activos').style.display = (infoServicio === 'Clases de Hacking Ético') ? 'none' : '';
+    document.getElementById('f-activos').style.display = (infoServicio === 'Clases de Hacking Ético' || infoServicio === 'Análisis de tu programa de VM') ? 'none' : '';
     document.getElementById('f-modulos').style.display = (infoServicio === 'Análisis de tu programa de VM') ? '' : 'none';
     const msgLabel = document.querySelector('#f-msg label'), msgTA = document.querySelector('#f-msg textarea');
     if(infoServicio === 'Clases de Hacking Ético'){
@@ -556,7 +563,7 @@
       msgTA.placeholder = 'Cuéntame tu nivel actual, objetivos, disponibilidad...';
     } else {
       msgLabel.innerHTML = 'Cuéntame tu caso <span class="req">*</span>';
-      msgTA.placeholder = 'Tu entorno, qué necesitas, plazos...';
+      msgTA.placeholder = (infoServicio === 'Análisis de tu programa de VM') ? 'Tu entorno, número de assets, plazos...' : 'Tu entorno, qué necesitas, plazos...';
     }
     const m=document.getElementById('clasesModal'); m.classList.add('open'); document.body.style.overflow='hidden';
     document.getElementById('clasesFormView').style.display=''; document.getElementById('clasesOk').classList.remove('show');
@@ -567,7 +574,7 @@
   document.getElementById('clasesForm').addEventListener('submit', function(e){
     e.preventDefault();
     const email=this.email.value.trim(), tel=this.telefono.value.trim(), msg=this.mensaje.value.trim();
-    const needActivos = infoServicio !== 'Clases de Hacking Ético';
+    const needActivos = (infoServicio !== 'Clases de Hacking Ético' && infoServicio !== 'Análisis de tu programa de VM');
     const activos = this.activos.value.trim();
     const okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     document.getElementById('f-email').classList.toggle('invalid', !okEmail);
